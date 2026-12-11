@@ -13,8 +13,14 @@ app="${1:?usage: sign.sh <OpenShelf.app>}"
 identity="${SIGN_IDENTITY:--}"
 entitlements="$(dirname "$0")/../Support/OpenShelf.entitlements"
 
+ext="$app/Contents/PlugIns/FinderExtension.appex"
+ext_entitlements="$(dirname "$0")/../FinderExtension/FinderExtension.entitlements"
+
 if [ "$identity" = "-" ]; then
-    codesign --force --deep --sign - "$app"
+    if [ -d "$ext" ]; then
+        codesign --force --sign - --entitlements "$ext_entitlements" "$ext"
+    fi
+    codesign --force --sign - "$app"
     exit 0
 fi
 
@@ -26,6 +32,7 @@ sign --preserve-metadata=entitlements "$sparkle/Versions/B/XPCServices/Downloade
 sign "$sparkle/Versions/B/Autoupdate"
 sign "$sparkle/Versions/B/Updater.app"
 sign "$sparkle"
+[ -d "$ext" ] && sign --entitlements "$ext_entitlements" "$ext"
 sign --entitlements "$entitlements" "$app"
 
 codesign --verify --strict --deep --verbose=2 "$app"

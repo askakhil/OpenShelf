@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let dragMonitor = DragMonitor(preferences: .shared)
     private var hasShownMoreFormatsHint = false
     private var emptyShortcutPresses = RepeatedEmptyPress()
+    private let newFileCreator = NewFileCreator()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Keeps the app out of the Dock when launched without the bundle's LSUIElement (e.g. `swift run`).
@@ -68,6 +69,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         PromisedFiles.shared.start(shelved: shelves.openShelves.flatMap { $0.items.map(\.url) })
         WatchedFolders.shared.start()
+        newFileCreator.start()
         TourWindowController.tidyUpPracticeFiles()
         TourWindowController.presentIfNeeded()
     }

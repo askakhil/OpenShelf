@@ -34,8 +34,10 @@
 	<string>OpenShelf asks Finder which files are selected, so the keyboard shortcut can open a wheel for them, and asks Pages, Numbers or Keynote to save a copy of a file when you convert to their format. It never changes your files.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>MIT License</string>
-	<key>SUFeedURL</key>
-	<string>https://raw.githubusercontent.com/Manan-Santoki/OpenShelf/appcast/appcast.xml</string>
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
 	<key>SUPublicEDKey</key>
 	<string>5Z3WVdgJlMe30m4BDZdSmYnnhDJP9al2DiH0vUGfckw=</string>
 	<key>SUScheduledCheckInterval</key>
