@@ -12,7 +12,7 @@ A macOS 14+ menu bar app in Swift 6 for working with files mid-drag: hold a file
 - What the fork adds:
   - A Finder right-click **New** menu on a folder's background: Text, Markdown, JSON, HTML or Other (any name).
   - Sparkle's update feed is removed and automatic checks are off (`Support/Info.plist`), so upstream builds do not replace the fork. The Updates section of `README.md` still describes upstream.
-- The Finder menu has no automated tests.
+- `swift test`: 959 tests in 169 suites pass. The Finder menu has no automated tests.
 
 ## How the New menu works
 
@@ -31,6 +31,11 @@ A macOS 14+ menu bar app in Swift 6 for working with files mid-drag: hold a file
 | `make clean` | removes `.build` and `build` |
 
 The first build downloads a pinned, checksummed Sparkle. `make` compiles with `swiftc` directly, and only `make` builds the Finder extension; `swift run` does not include it.
+
+If something goes wrong:
+
+- `SwiftUIMacros.StateMacro could not be found`: `make` picked the Command Line Tools SDK while Xcode is selected. Run `make app SDK="$(xcrun --sdk macosx --show-sdk-path)"`.
+- `swift test` hangs while downloading Sparkle: run `swift test --disable-keychain`.
 
 ## Where things are
 
